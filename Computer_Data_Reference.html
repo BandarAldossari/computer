@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Computer Data Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --bg2: #12152b;
+    --surface: rgba(255,255,255,0.04);
+    --surface-hover: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.15);
+    --text: #e8eaf6;
+    --text2: #9aa0c4;
+    --text3: #5c6494;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b9d;
+    --accent4: #ffa94d;
+    --accent5: #74c0fc;
+    --github-color: #c7cadf;
+    --github-bg: black;
+    --card-bg: rgba(255,255,255,0.03);
+    --glow: 0 0 40px rgba(108,99,255,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  [data-theme="light"] {
+    --bg: #f0f2ff;
+    --bg2: #e4e8ff;
+    --surface: rgba(255,255,255,0.7);
+    --surface-hover: rgba(255,255,255,0.9);
+    --border: rgba(108,99,255,0.12);
+    --border-strong: rgba(108,99,255,0.25);
+    --text: #1a1d3a;
+    --text2: #4a5080;
+    --text3: #8890c0;
+    --github-bg: #c7cadf;
+    --github-color: black;
+    --card-bg: rgba(255,255,255,0.65);
+    --glow: 0 4px 30px rgba(108,99,255,0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+  [lang="ar"] body, body.rtl { font-family: 'Cairo', sans-serif; }
+
+  /* BG decoration */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(108,99,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(0,212,170,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px;
+    background: rgba(13,15,26,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  [data-theme="light"] .topbar { background: rgba(240,242,255,0.85); }
+
+  .topbar-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 1.05rem;
+    letter-spacing: -0.02em; color: var(--text);
+  }
+  .topbar-logo svg { width: 28px; height: 28px; }
+
+  .topbar-controls { display: flex; align-items: center; gap: 10px; }
+
+  .toggle-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text2);
+    font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .toggle-btn:hover { background: var(--surface-hover); color: var(--text); transform: translateY(-1px); }
+  .toggle-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .lang-active { background: linear-gradient(135deg, var(--accent), #8b5cf6) !important; color: white !important; border-color: transparent !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 64px 24px 48px;
+    max-width: 860px; margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(108,99,255,0.12);
+    border: 1px solid rgba(108,99,255,0.25);
+    color: #a89aff; font-size: 0.78rem; font-weight: 600;
+    margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  .hero p { font-size: 1.05rem; color: var(--text2); line-height: 1.7; max-width: 600px; margin: 0 auto; }
+
+  /* ── NAV PILLS ── */
+  .nav-pills {
+    position: relative; z-index: 1;
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    padding: 0 24px 40px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .nav-pill {
+    padding: 8px 18px; border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text2); font-size: 0.82rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+    text-decoration: none; display: inline-block;
+  }
+  .nav-pill:hover { background: var(--surface-hover); color: var(--text); border-color: var(--accent); transform: translateY(-1px); }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 20px 10px;
+    display: flex; flex-direction: column; gap: 28px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .section-title h2 {
+    font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .section-title p { font-size: 0.85rem; color: var(--text2); margin-top: 2px; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  }
+  .card:hover { border-color: var(--border-strong); box-shadow: var(--glow); }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+  /* ── MINI CARDS (systems) ── */
+  .sys-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 22px;
+    transition: all 0.2s;
+  }
+  .sys-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .sys-card .label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .sys-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+  .sys-card p { font-size: 0.82rem; color: var(--text2); line-height: 1.6; }
+  .sys-card .digits { font-family: var(--mono); font-size: 0.78rem; color: var(--text3); margin-top: 10px; letter-spacing: 0.05em; }
+
+  /* Colors per system */
+  .c-bin { border-top: 3px solid var(--accent); } .c-bin .label { color: var(--accent); }
+  .c-dec { border-top: 3px solid var(--accent2); } .c-dec .label { color: var(--accent2); }
+  .c-oct { border-top: 3px solid var(--accent4); } .c-oct .label { color: var(--accent4); }
+  .c-hex { border-top: 3px solid var(--accent3); } .c-hex .label { color: var(--accent3); }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+  [data-theme="light"] .code-block { background: rgba(0,0,0,0.05); }
+  .code-block .hl { color: var(--accent3); }
+  .code-block .hl2 { color: var(--accent2); }
+  .code-block .hl3 { color: var(--accent4); }
+  .code-block .hl4 { color: var(--accent); }
+  .code-block .comment { color: var(--text3); }
+
+  /* ── EXAMPLE FLOW ── */
+  .flow {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin: 12px 0;
+  }
+  .flow-box {
+    padding: 6px 14px; border-radius: 8px;
+    font-family: var(--mono); font-size: 0.88rem; font-weight: 600;
+  }
+  .flow-arrow { color: var(--text3); font-size: 1.1rem; }
+
+  /* ── CONVERTER ── */
+  .converter-wrap {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .conv-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .conv-label { font-size: 0.8rem; font-weight: 600; color: var(--text2); min-width: 80px; }
+  .conv-input {
+    flex: 1; min-width: 160px; max-width: 300px;
+    padding: 10px 14px; border-radius: var(--radius-sm);
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    color: var(--text); font-family: var(--mono); font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  [data-theme="light"] .conv-input { background: rgba(255,255,255,0.7); }
+  .conv-input:focus { border-color: var(--accent); }
+  .conv-output {
+    background: rgba(108,99,255,0.08);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    font-family: var(--mono); font-size: 0.85rem;
+    line-height: 1.9;
+    min-height: 80px;
+  }
+  .conv-out-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .conv-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 4px; }
+  .conv-val { font-weight: 600; }
+
+  /* ── ASCII TABLE ── */
+  .ascii-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .ascii-tab {
+    padding: 7px 18px; border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text2); font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+  }
+  .ascii-tab.active { background: var(--accent); border-color: var(--accent); color: white; }
+  .ascii-table-wrap { overflow-x: auto; }
+  .ascii-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .ascii-table th {
+    padding: 10px 14px; text-align: left;
+    font-weight: 600; font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--text3);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .ascii-table td {
+    padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-family: var(--mono); font-size: 0.83rem;
+    transition: background 0.15s;
+  }
+  .ascii-table tr:hover td { background: var(--surface-hover); }
+  .ascii-table .char-cell {
+    font-weight: 700; font-size: 1rem; color: var(--accent3);
+    font-family: 'Inter', sans-serif;
+  }
+  .ascii-table .hex-cell { color: var(--accent); }
+  .ascii-table .dec-cell { color: var(--accent2); }
+  .ascii-table .bin-cell { color: var(--text3); font-size: 0.75rem; letter-spacing: 0.03em; }
+
+  /* ── HEX↔BIN GRID ── */
+  .hex-bin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 8px;
+  }
+  .hb-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px; text-align: center;
+    transition: all 0.2s;
+  }
+  .hb-cell:hover { background: var(--surface-hover); border-color: var(--accent3); transform: translateY(-2px); }
+  .hb-hex { font-size: 1.1rem; font-weight: 700; color: var(--accent3); font-family: var(--mono); }
+  .hb-dec { font-size: 0.72rem; color: var(--text2); margin: 2px 0; }
+  .hb-bin { font-size: 0.65rem; color: var(--text3); font-family: var(--mono); letter-spacing: 0.05em; }
+
+  /* ── MEMORY DIAGRAM ── */
+  .mem-diagram {
+    display: flex; gap: 0; overflow-x: auto; padding-bottom: 8px;
+  }
+  .mem-cell {
+    min-width: 64px; text-align: center;
+    border: 1px solid var(--border); border-left: none;
+    padding: 12px 8px;
+  }
+  .mem-cell:first-child { border-left: 1px solid var(--border); border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+  .mem-cell:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .mem-addr { font-size: 0.68rem; color: var(--accent); font-family: var(--mono); margin-bottom: 6px; }
+  .mem-val { font-size: 1rem; font-weight: 700; font-family: var(--mono); }
+  .mem-ascii { font-size: 0.72rem; color: var(--text3); margin-top: 6px; }
+
+  /* ── ENDIAN ── */
+  .endian-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .endian-byte {
+    padding: 6px 12px; border-radius: 6px;
+    font-family: var(--mono); font-size: 0.85rem; font-weight: 600;
+  }
+
+  /* ── INFO BOXES ── */
+  .info-box {
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 0.85rem; line-height: 1.6;
+    border-left: 3px solid;
+  }
+  .info-box.purple { background: rgba(108,99,255,0.08); border-color: var(--accent); color: var(--text); }
+  .info-box.green { background: rgba(0,212,170,0.06); border-color: var(--accent2); }
+  .info-box.orange { background: rgba(255,169,77,0.06); border-color: var(--accent4); }
+  .info-box.pink { background: rgba(255,107,157,0.06); border-color: var(--accent3); }
+  .info-box strong { display: block; font-weight: 700; margin-bottom: 4px; }
+
+  /* ── TAGS ── */
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+  .tag-purple { background: rgba(108,99,255,0.15); color: var(--accent); }
+  .tag-green { background: rgba(0,212,170,0.12); color: var(--accent2); }
+  .tag-pink { background: rgba(255,107,157,0.12); color: var(--accent3); }
+  .tag-orange { background: rgba(255,169,77,0.12); color: var(--accent4); }
+  .tag-blue { background: rgba(116,192,252,0.12); color: var(--accent5); }
+
+  /* ── COMPARISON TABLE ── */
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .cmp-table th {
+    padding: 10px 14px; text-align: center; font-weight: 700; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+  }
+  .cmp-table td { padding: 9px 14px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.03); font-family: var(--mono); }
+  .cmp-table tr:hover td { background: var(--surface-hover); }
+  .cmp-table td:first-child { font-family: 'Inter', sans-serif; font-weight: 600; color: var(--text2); text-align: left; }
+
+  /* ── SIZED UNITS ── */
+  .units-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px;
+  }
+  .unit-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px 12px; text-align: center;
+    transition: all 0.2s;
+  }
+  .unit-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  .unit-name { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .unit-val { font-size: 0.75rem; color: var(--text2); font-family: var(--mono); }
+
+  /* ── TWOS COMPLEMENT ── */
+  .bits-row {
+    display: flex; gap: 3px; flex-wrap: wrap; margin: 10px 0;
+  }
+  .bit {
+    width: 34px; height: 34px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 700; font-size: 1rem;
+    border: 1px solid var(--border); transition: all 0.2s;
+  }
+  .bit.sign { background: rgba(255,107,157,0.15); border-color: var(--accent3); color: var(--accent3); }
+  .bit.mag { background: rgba(108,99,255,0.1); border-color: rgba(108,99,255,0.3); color: var(--accent); }
+
+  /* ── FLOAT IEEE ── */
+  .ieee-row { display: flex; gap: 4px; flex-wrap: wrap; margin: 10px 0; }
+  .ieee-seg {
+    display: flex; align-items: center; justify-content: center;
+    height: 36px; border-radius: 7px;
+    font-family: var(--mono); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .ieee-sign { background: rgba(255,107,157,0.15); border: 1px solid var(--accent3); color: var(--accent3); min-width: 36px; }
+  .ieee-exp { background: rgba(255,169,77,0.1); border: 1px solid var(--accent4); color: var(--accent4); }
+  .ieee-man { background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.3); color: var(--accent); }
+
+  /* ── SECTION WRAPPER ── */
+  .section { scroll-margin-top: 72px; }
+
+  /* ── BADGE ROW ── */
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .topbar { padding: 10px 16px; }
+    main { padding: 0 12px 60px; }
+    .card { padding: 18px; }
+    .hero { padding: 40px 16px 32px; }
+    .nav-pills { padding: 0 12px 28px; }
+    .bit { width: 28px; height: 28px; font-size: 0.85rem; }
+    .footer {flex-direction: column; gap: 15px;}
+  }
+
+  /* ── SCROLL-IN ANIMATION ── */
+  .fade-in {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RTL SUPPORT */
+  html[dir="rtl"] .info-box { border-left: none; border-right: 3px solid; }
+  html[dir="rtl"] .code-block { direction: ltr; text-align: left; }
+  html[dir="rtl"] .conv-output { direction: ltr; text-align: left; }
+  html[dir="rtl"] .ascii-table { direction: ltr; }
+  html[dir="rtl"] .mem-diagram { direction: ltr; }
+  html[dir="rtl"] .ieee-row, html[dir="rtl"] .bits-row, html[dir="rtl"] .flow { direction: ltr; }
+  html[dir="rtl"] .ascii-table th { text-align: left; }
+  html[dir="rtl"] .cmp-table td:first-child { text-align: right; }
+  html[dir="rtl"] .section-title { direction: rtl; }
+
+  /* Footer */
+  .footer {
+    position: relative;
+    width: 100%;
+    margin-top: 32px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--card-bg);
+    backdrop-filter: blur(50px);
+    border: 1px solid var(--border);
+    user-select: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: ltr;
+  }
+
+  .footer:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--glow);
+  }
+
+  .footer p {
+    font-size: 14px;
+    color: var(--text2);
+  }
+
+  .footer button {
+    position: relative;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.5;
+    transition: opacity 0.25s, background 0.25s, color 0.25s;
+    cursor: pointer;
+    background: var(--github-bg);
+    color: var(--github-color);
+  }
+
+  .footer button:hover {
+    opacity: 1;
+  }
+
+  .footer button svg {
+    width: 25px;
+    height: 25px;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="28" height="28" rx="8" fill="url(#lg)"/>
+      <text x="5" y="20" font-family="JetBrains Mono" font-size="14" font-weight="700" fill="white" style="direction: ltr;">0x</text>
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6c63ff"/><stop offset="1" stop-color="#00d4aa"/></linearGradient></defs>
+    </svg>
+    <span data-t="appTitle">Computer Data Reference</span>
+  </div>
+  <div class="topbar-controls">
+    <button class="toggle-btn" id="themeBtn" aria-label="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <span data-t="themeBtn">Light</span>
+    </button>
+    <button class="toggle-btn lang-active" id="langBtn" aria-label="Toggle language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span id="langLabel">AR</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="4"/></svg>
+    <span data-t="badgeText">Interactive Reference</span>
+  </div>
+  <h1 data-t="heroTitle">How Computers See Data</h1>
+  <p data-t="heroDesc">A complete visual guide to binary, hexadecimal, ASCII, and how computers store and interpret every byte of information.</p>
+</div>
+
+<!-- NAV PILLS -->
+<nav class="nav-pills" aria-label="Jump to section">
+  <a href="#systems" class="nav-pill" data-t="nav1">Number Systems</a>
+  <a href="#converter" class="nav-pill" data-t="nav2">Converter</a>
+  <a href="#ascii" class="nav-pill" data-t="nav3">ASCII Table</a>
+  <a href="#hexbin" class="nav-pill" data-t="nav4">Hex ↔ Binary</a>
+  <a href="#memory" class="nav-pill" data-t="nav5">Memory</a>
+  <a href="#signed" class="nav-pill" data-t="nav6">Signed Numbers</a>
+  <a href="#float" class="nav-pill" data-t="nav7">Float / IEEE 754</a>
+  <a href="#units" class="nav-pill" data-t="nav8">Storage Units</a>
+  <a href="#ends"  class="nav-pill" data-t="nav9">End</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ① NUMBER SYSTEMS -->
+  <section id="systems" class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(108,99,255,0.12);">🔢</div>
+      <div>
+        <h2 data-t="s1Title">Number Systems</h2>
+        <p data-t="s1Sub">The same value, expressed four ways</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="sys-card c-bin">
+        <div class="label" data-t="binLabel">Binary — Base 2</div>
+        <h3 data-t="binTitle">Binary</h3>
+        <p data-t="binDesc">The native language of hardware. Every circuit is either ON (1) or OFF (0).</p>
+        <div class="digits">Digits: 0, 1</div>
+        <div style="margin-top:12px;">
+          <div class="flow" style="font-size:0.78rem;gap:4px;">
+            <span class="code-block" style="padding:4px 10px;margin:0;">1010</span>
+            <span class="flow-arrow">=</span>
+            <span style="color:var(--accent);font-family:var(--mono);font-weight:700;">10</span>
+          </div>
+        </div>
+      </div>
+      <div class="sys-card c-dec">
+        <div class="label" data-t="decLabel">Decimal — Base 10</div>
+        <h3 data-t="decTitle">Decimal</h3>
+        <p data-t="decDesc">The number system humans use every day with ten distinct digits.</p>
+        <div class="digits">Digits: 0–9</div>
+        <div style="margin-top:12px;">
+          <div class="flow" style="font-size:0.78rem;gap:4px;">
+            <span class="code-block" style="padding:4px 10px;margin:0;">582</span>
+            <span class="flow-arrow">=</span>
+            <span style="color:var(--accent2);font-family:var(--mono);font-weight:700;">5×10²+8×10¹+2×10⁰</span>
+          </div>
+        </div>
+      </div>
+      <div class="sys-card c-oct">
+        <div class="label" data-t="octLabel">Octal — Base 8</div>
+        <h3 data-t="octTitle">Octal</h3>
+        <p data-t="octDesc">Eight symbols. Historically used in early computing and Unix permissions.</p>
+        <div class="digits">Digits: 0–7</div>
+        <div style="margin-top:12px;">
+          <div class="flow" style="font-size:0.78rem;gap:4px;">
+            <span class="code-block" style="padding:4px 10px;margin:0;">12₈</span>
+            <span class="flow-arrow">=</span>
+            <span style="color:var(--accent4);font-family:var(--mono);font-weight:700;">10</span>
+          </div>
+        </div>
+      </div>
+      <div class="sys-card c-hex">
+        <div class="label" data-t="hexLabel">Hex — Base 16</div>
+        <h3 data-t="hexTitle">Hexadecimal</h3>
+        <p data-t="hexDesc">The programmer's shorthand. Each hex digit = exactly 4 binary bits.</p>
+        <div class="digits">Digits: 0–9, A–F</div>
+        <div style="margin-top:12px;">
+          <div class="flow" style="font-size:0.78rem;gap:4px;">
+            <span class="code-block" style="padding:4px 10px;margin:0;">FF</span>
+            <span class="flow-arrow">=</span>
+            <span style="color:var(--accent3);font-family:var(--mono);font-weight:700;">255</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conversion comparison table -->
+    <div class="card" style="margin-top:16px;">
+      <div style="margin-bottom:14px;font-weight:700;font-size:0.95rem;" data-t="cmpTitle">Same value, all four systems</div>
+      <div style="overflow-x:auto;">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th data-t="cmpColName">Value</th>
+              <th style="color:var(--accent);" data-t="cmpBin">Binary</th>
+              <th style="color:var(--accent2);" data-t="cmpDec">Decimal</th>
+              <th style="color:var(--accent4);" data-t="cmpOct">Octal</th>
+              <th style="color:var(--accent3);" data-t="cmpHex">Hex</th>
+            </tr>
+          </thead>
+          <tbody id="cmpTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Hex ↔ Decimal formula -->
+    <div class="card" style="margin-top:16px;">
+      <div style="font-weight:700;margin-bottom:12px;" data-t="hexCalcTitle">How to convert Hex → Decimal (manually)</div>
+      <div class="code-block">
+<span class="comment" data-t="hexCalcCmt"># Example: ABC (hex)</span>
+<br>A = <span class="hl3">10</span>, B = <span class="hl3">11</span>, C = <span class="hl3">12</span>
+<br>
+<br><span class="hl2">10</span> × 16² + <span class="hl2">11</span> × 16¹ + <span class="hl2">12</span> × 16⁰
+<br>= <span class="hl3">2560</span> + <span class="hl3">176</span> + <span class="hl3">12</span>
+<br>= <span class="hl2">2748</span> (decimal)
+      </div>
+      <div class="info-box purple" style="margin-top:12px;">
+        <strong data-t="hexTip1Head">💡 Key Pattern</strong>
+        <span data-t="hexTip1">Each hex digit is multiplied by 16 raised to its position (starting from 0 on the right).</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② CONVERTER -->
+  <section id="converter" class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(0,212,170,0.1);">⚡</div>
+      <div>
+        <h2 data-t="s2Title">Interactive Converter</h2>
+        <p data-t="s2Sub">Type in any field — see instant results</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="converter-wrap">
+        <div class="conv-row">
+          <label class="conv-label" for="inputHex" data-t="convHex">Hex</label>
+          <input class="conv-input" id="inputHex" type="text" placeholder="e.g. FF or 4D 65" maxlength="40" spellcheck="false" />
+        </div>
+        <div class="conv-row">
+          <label class="conv-label" for="inputDec" data-t="convDec">Decimal</label>
+          <input class="conv-input" id="inputDec" type="number" placeholder="0 – 255 per byte" />
+        </div>
+        <div class="conv-row">
+          <label class="conv-label" for="inputBin" data-t="convBin">Binary</label>
+          <input class="conv-input" id="inputBin" type="text" placeholder="e.g. 01001101" maxlength="64" spellcheck="false" />
+        </div>
+        <div class="conv-row">
+          <label class="conv-label" for="inputAscii" data-t="convAscii">ASCII text</label>
+          <input class="conv-input" id="inputAscii" type="text" placeholder="e.g. Hello" maxlength="20" />
+        </div>
+        <div class="conv-output" id="convOutput">
+          <span style="color:var(--text3);" data-t="convPlaceholder">Start typing above to see conversions…</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ ASCII TABLE -->
+  <section id="ascii" class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(255,107,157,0.1);">📜</div>
+      <div>
+        <h2 data-t="s3Title">ASCII Table</h2>
+        <p data-t="s3Sub">Characters ↔ Numbers ↔ Hex ↔ Binary</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="info-box green" style="margin-bottom:14px;">
+        <strong data-t="asciiTip1Head">Quick Memory Trick</strong>
+        <span data-t="asciiTip1">A–Z starts at 0x41 (65) · a–z starts at 0x61 (97) · 0–9 starts at 0x30 (48) · Difference A↔a = 32 = 0x20</span>
+      </div>
+      <div class="ascii-tabs">
+        <button class="ascii-tab active" data-tab="upper" data-t="tabUpper">A–Z</button>
+        <button class="ascii-tab" data-tab="lower" data-t="tabLower">a–z</button>
+        <button class="ascii-tab" data-tab="digits" data-t="tabDigits">0–9</button>
+        <button class="ascii-tab" data-tab="symbols" data-t="tabSymbols">Symbols</button>
+      </div>
+      <div class="ascii-table-wrap">
+        <table class="ascii-table">
+          <thead>
+            <tr>
+              <th data-t="thChar">Char</th>
+              <th data-t="thDec">Dec</th>
+              <th data-t="thHex">Hex</th>
+              <th data-t="thBin">Binary</th>
+              <th data-t="thNote">Note</th>
+            </tr>
+          </thead>
+          <tbody id="asciiTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Range cheat sheet -->
+    <div class="card" style="margin-top:16px;">
+      <div style="font-weight:700;margin-bottom:14px;" data-t="rangesTitle">ASCII Ranges — Programmer Cheat Sheet</div>
+      <div class="grid-3">
+        <div class="info-box pink">
+          <strong>0x30–0x39 <span class="tag tag-pink" data-t="rangeDigits">Digits 0–9</span></strong>
+          <span data-t="rangeDigitsDesc">Subtract 0x30 (48) from the ASCII code to get the numeric value.</span>
+        </div>
+        <div class="info-box purple">
+          <strong>0x41–0x5A <span class="tag tag-purple" data-t="rangeUpper">Uppercase A–Z</span></strong>
+          <span data-t="rangeUpperDesc">Add 0x20 (32) to get the lowercase equivalent.</span>
+        </div>
+        <div class="info-box green">
+          <strong>0x61–0x7A <span class="tag tag-green" data-t="rangeLower">Lowercase a–z</span></strong>
+          <span data-t="rangeLowerDesc">Subtract 0x20 (32) to get the uppercase equivalent.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ HEX ↔ BINARY -->
+  <section id="hexbin" class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(255,169,77,0.1);">🔗</div>
+      <div>
+        <h2 data-t="s4Title">Hex ↔ Binary Mapping</h2>
+        <p data-t="s4Sub">Every hex digit = exactly 4 binary bits</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="info-box orange" style="margin-bottom:16px;">
+        <strong data-t="hexBinTip1Head">Why Hex is so useful</strong>
+        <span data-t="hexBinTip1">Instead of writing <code style="font-family:var(--mono)">1111000010101010</code>, you write <code style="font-family:var(--mono)">F0AA</code>. Same data, 4× shorter.</span>
+      </div>
+      <div class="hex-bin-grid" id="hexBinGrid"></div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div style="font-weight:700;margin-bottom:12px;" data-t="hexBinExTitle">Reading a hex dump</div>
+      <div class="code-block">
+<span class="comment" data-t="hexDumpCmt"># Real EXE file header (first 4 bytes)</span>
+<br><span class="hl">4D</span> <span class="hl3">5A</span> <span class="hl2">90</span> <span class="hl4">00</span>
+<br>
+<br><span class="comment" data-t="hexDumpCmt2"># Each byte decoded:</span>
+<br><span class="hl">4D</span> → Binary: 0100 1101 → Decimal:  77 → ASCII: <span class="hl2">M</span>
+<br><span class="hl3">5A</span> → Binary: 0101 1010 → Decimal:  90 → ASCII: <span class="hl2">Z</span>
+<br><span class="hl2">90</span> → Binary: 1001 0000 → Decimal: 144 → <span class="comment" data-t="hexDumpNop">NOP instruction</span>
+<br><span class="hl4">00</span> → Binary: 0000 0000 → Decimal:   0 → <span class="comment" data-t="hexDumpNull">null byte</span>
+      </div>
+      <p style="margin-top:12px;font-size:0.83rem;color:var(--text2);" data-t="mzNote">The bytes "4D 5A" spell "MZ" — this is the magic number (signature) of every Windows executable.</p>
+    </div>
+  </section>
+
+  <!-- ⑤ MEMORY -->
+  <section id="memory" class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(116,192,252,0.1);">🗂️</div>
+      <div>
+        <h2 data-t="s5Title">Memory & Addresses</h2>
+        <p data-t="s5Sub">How bytes are laid out in RAM</p>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px;" data-t="memDesc">Every byte in RAM has a unique address (like a house number). Addresses are typically written in hex.</p>
+      <div style="font-weight:600;font-size:0.82rem;color:var(--text2);margin-bottom:8px;" data-t="memExample">Storing the string "Hello":</div>
+      <div class="mem-diagram">
+        <div class="mem-cell"><div class="mem-addr">0x1000</div><div class="mem-val" style="color:var(--accent3);">48</div><div class="mem-ascii">H</div></div>
+        <div class="mem-cell"><div class="mem-addr">0x1001</div><div class="mem-val" style="color:var(--accent3);">65</div><div class="mem-ascii">e</div></div>
+        <div class="mem-cell"><div class="mem-addr">0x1002</div><div class="mem-val" style="color:var(--accent3);">6C</div><div class="mem-ascii">l</div></div>
+        <div class="mem-cell"><div class="mem-addr">0x1003</div><div class="mem-val" style="color:var(--accent3);">6C</div><div class="mem-ascii">l</div></div>
+        <div class="mem-cell"><div class="mem-addr">0x1004</div><div class="mem-val" style="color:var(--accent3);">6F</div><div class="mem-ascii">o</div></div>
+        <div class="mem-cell"><div class="mem-addr">0x1005</div><div class="mem-val" style="color:var(--text3);">00</div><div class="mem-ascii">\0</div></div>
+      </div>
+      <div class="info-box purple" style="margin-top:14px;">
+        <strong data-t="nullTermHead">Null Terminator</strong>
+        <span data-t="nullTermDesc">The 0x00 byte at the end tells the CPU "string ends here." This is called a null-terminated string (C-style).</span>
+      </div>
+    </div>
+
+    <!-- Endianness -->
+    <div class="card" style="margin-top:16px;">
+      <div style="font-weight:700;margin-bottom:12px;" data-t="endianTitle">Endianness — Byte Order</div>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px;" data-t="endianDesc">When a value takes more than 1 byte, the order of those bytes matters. The value 0x12345678:</p>
+      <div style="margin-bottom:12px;">
+        <div style="font-size:0.8rem;font-weight:600;color:var(--accent2);margin-bottom:6px;" data-t="bigEndian">Big Endian (most significant byte first — network byte order):</div>
+        <div class="endian-row">
+          <div class="endian-byte" style="background:rgba(0,212,170,0.1);border:1px solid var(--accent2);color:var(--accent2);">12</div>
+          <div class="endian-byte" style="background:rgba(0,212,170,0.07);border:1px solid rgba(0,212,170,0.3);color:var(--accent2);">34</div>
+          <div class="endian-byte" style="background:rgba(0,212,170,0.05);border:1px solid rgba(0,212,170,0.2);color:var(--text2);">56</div>
+          <div class="endian-byte" style="background:rgba(0,212,170,0.03);border:1px solid var(--border);color:var(--text2);">78</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--accent4);margin-bottom:6px;" data-t="littleEndian">Little Endian (least significant byte first — Intel/AMD x86):</div>
+        <div class="endian-row">
+          <div class="endian-byte" style="background:rgba(255,169,77,0.1);border:1px solid var(--accent4);color:var(--accent4);">78</div>
+          <div class="endian-byte" style="background:rgba(255,169,77,0.07);border:1px solid rgba(255,169,77,0.3);color:var(--accent4);">56</div>
+          <div class="endian-byte" style="background:rgba(255,169,77,0.05);border:1px solid rgba(255,169,77,0.2);color:var(--text2);">34</div>
+          <div class="endian-byte" style="background:rgba(255,169,77,0.03);border:1px solid var(--border);color:var(--text2);">12</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ SIGNED NUMBERS -->
+  <section id="signed" class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(255,107,157,0.1);">±</div>
+      <div>
+        <h2 data-t="s6Title">Signed Numbers (Two's Complement)</h2>
+        <p data-t="s6Sub">How negative numbers exist in binary</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="grid-2" style="gap:20px;">
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text2);margin-bottom:10px;" data-t="unsignedTitle">Unsigned 8-bit (0 → 255)</div>
+          <div class="bits-row">
+            <div class="bit mag">1</div><div class="bit mag">1</div><div class="bit mag">1</div>
+            <div class="bit mag">1</div><div class="bit mag">1</div><div class="bit mag">1</div>
+            <div class="bit mag">1</div><div class="bit mag">1</div>
+          </div>
+          <div style="font-family:var(--mono);font-size:0.82rem;color:var(--text2);margin-top:8px;">= <span style="color:var(--accent2);font-weight:700;">255</span></div>
+          <div class="info-box green" style="margin-top:12px;font-size:0.8rem;">
+            <span data-t="unsignedNote">All 8 bits = magnitude. Range: 0 to 2⁸−1 = 255</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text2);margin-bottom:10px;" data-t="signedTitle">Signed 8-bit (−128 → 127)</div>
+          <div class="bits-row">
+            <div class="bit sign">1</div><div class="bit mag">0</div><div class="bit mag">0</div>
+            <div class="bit mag">0</div><div class="bit mag">0</div><div class="bit mag">0</div>
+            <div class="bit mag">0</div><div class="bit mag">0</div>
+          </div>
+          <div style="font-family:var(--mono);font-size:0.82rem;color:var(--text2);margin-top:8px;">= <span style="color:var(--accent3);font-weight:700;">−128</span></div>
+          <div class="info-box pink" style="margin-top:12px;font-size:0.8rem;">
+            <span data-t="signedNote">The leftmost (red) bit = sign bit. 1 = negative, 0 = positive.</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;font-weight:700;margin-bottom:12px;" data-t="twosTitle">Two's Complement: Converting −5 to binary</div>
+      <div class="code-block">
+<span class="comment" data-t="twosStep1">Step 1: Write +5 in binary</span>
+<br>+5 = <span class="hl4">0000 0101</span>
+<br>
+<br><span class="comment" data-t="twosStep2">Step 2: Flip all bits (one's complement)</span>
+<br>     = <span class="hl3">1111 1010</span>
+<br>
+<br><span class="comment" data-t="twosStep3">Step 3: Add 1</span>
+<br>     = <span class="hl2">1111 1011</span>  ← This is −5 in Two's Complement
+      </div>
+      <div class="info-box purple" style="margin-top:12px;">
+        <strong data-t="twosWhyHead">Why Two's Complement?</strong>
+        <span data-t="twosWhy">It lets the CPU do subtraction using the same addition circuits. 5 + (−5) = 0 naturally with this encoding.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ IEEE 754 FLOAT -->
+  <section id="float" class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(108,99,255,0.12);">𝑓</div>
+      <div>
+        <h2 data-t="s7Title">Floating Point — IEEE 754</h2>
+        <p data-t="s7Sub">How 3.14 is stored in 32 bits</p>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px;" data-t="floatDesc">A 32-bit float is split into three fields. The value is computed as: <code style="font-family:var(--mono);">(-1)^sign × 2^(exp-127) × 1.mantissa</code></p>
+      <div style="font-weight:600;font-size:0.82rem;margin-bottom:10px;" data-t="floatExample">Example: 3.14 in IEEE 754 (single precision)</div>
+      <div class="ieee-row">
+        <div class="ieee-seg ieee-sign" style="padding:0 12px;" title="Sign bit">0</div>
+        <div class="ieee-seg ieee-exp" style="padding:0 14px;flex:0 0 auto;" title="Exponent (8 bits)">10000000</div>
+        <div class="ieee-seg ieee-man" style="padding:0 10px;flex:1;min-width:200px;letter-spacing:0.02em;" title="Mantissa (23 bits)">10010001111010111000011</div>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:0.75rem;">
+        <span style="color:var(--accent3);">■ <span data-t="ieeeSign">Sign (1 bit) — 0 = positive</span></span>
+        <span style="color:var(--accent4);">■ <span data-t="ieeeExp">Exponent (8 bits) — biased by 127</span></span>
+        <span style="color:var(--accent);">■ <span data-t="ieeeMant">Mantissa (23 bits) — fractional part</span></span>
+      </div>
+      <div class="info-box orange" style="margin-top:16px;">
+        <strong data-t="floatWarnHead">⚠️ Floating Point Precision</strong>
+        <span data-t="floatWarn">0.1 + 0.2 ≠ 0.3 in most languages! This is because 0.1 cannot be represented exactly in binary. Always use integer arithmetic for money.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ STORAGE UNITS -->
+  <section id="units" class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(0,212,170,0.1);">💾</div>
+      <div>
+        <h2 data-t="s8Title">Storage Units</h2>
+        <p data-t="s8Sub">From 1 bit to 1 terabyte</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="units-grid" id="unitsGrid"></div>
+      <div class="info-box green" style="margin-top:16px;">
+        <strong data-t="unitsNote1Head">SI vs Binary prefixes</strong>
+        <span data-t="unitsNote1">1 KB = 1024 bytes (binary, used in RAM/OS). But 1 kB = 1000 bytes (SI, used by hard drive manufacturers). That's why a "1 TB" drive shows as ~931 GiB.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNICODE BONUS -->
+  <section class="section fade-in">
+    <div class="section-title">
+      <div class="section-icon" style="background:rgba(116,192,252,0.1);">🌐</div>
+      <div>
+        <h2 data-t="s9Title">Unicode & UTF-8</h2>
+        <p data-t="s9Sub">Beyond ASCII — all the world's characters</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="grid-3">
+        <div class="info-box purple">
+          <strong>ASCII</strong>
+          <span data-t="asciiLimitDesc">128 characters. English only. 1 byte each. Still used everywhere as a subset of Unicode.</span>
+        </div>
+        <div class="info-box blue" style="background:rgba(116,192,252,0.06);border-color:var(--accent5);">
+          <strong>Unicode</strong>
+          <span data-t="unicodeDesc">Over 140,000 characters covering 150+ scripts, emoji, math symbols. Each has a code point like U+0041 (A) or U+1F600 (😀).</span>
+        </div>
+        <div class="info-box green">
+          <strong>UTF-8</strong>
+          <span data-t="utf8Desc">Variable-width encoding: A=1 byte, Arabic=2 bytes, CJK=3 bytes, 😀=4 bytes. Backward compatible with ASCII.</span>
+        </div>
+      </div>
+      <div class="code-block" style="margin-top:16px;">
+<span class="comment" data-t="utf8Comment"># UTF-8 byte sizes:</span>
+<br>'A'  → <span class="hl2">1 byte</span>  → 0x41
+<br>'م'  → <span class="hl3">2 bytes</span> → 0xD9 0x85
+<br>'你' → <span class="hl">3 bytes</span>  → 0xE4 0xBD 0xA0
+<br>'😀' → <span class="hl4">4 bytes</span>  → 0xF0 0x9F 0x98 0x80
+      </div>
+    </div>
+  </section>
+
+  <!-- END -->
+   <section id="ends" class="section fade-in">
+    <div class="section-title">
+        <div class="section-icon" style="background: rgba(213, 181, 222, 0.06); font-weight: 700;" data-t="s10Icon">E</div>
+        <div>
+            <h2 data-t="s10Title">End</h2>
+            <p data-t="s10Sub">You've reached the end of the reference</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="code-block">
+<span class="comment" data-t="endComment"># End of reference</span>
+<br><span style="color: #7d8b4c;">print</span><span style="color: #ffb516;">(</span><span style="color: #9b381f;">"Thank you for using the Computer Data Reference!"</span><span style="color: #ffb516;">)</span>
+        </div>
+    </div>
+   </section>
+
+   <!-- Footer -->
+    <footer class="footer fade-in">
+        <div style="display: flex; align-items: flex-start; justify-content: center; flex-direction: column; gap: 5px;">
+            <p>Created by 42 61 6E 64 61 72 20 41 6C 44 6F 73 73 61 72 69</p>
+            <p>© 2026 Computer Data Reference. All rights reserved.</p>
+        </div>
+        <div>
+            <button onclick="javascript: window.location.replace('https\:\/\/github.com/BandarAldossari')">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                        <path d="M4.0744 2.9938C4.13263 1.96371 4.37869 1.51577 5.08432 1.15606C5.84357 0.768899 7.04106 0.949072 8.45014 1.66261C9.05706 1.97009 9.11886 1.97635 10.1825 1.83998C11.5963 1.65865 13.4164 1.65929 14.7213 1.84164C15.7081 1.97954 15.7729 1.97265 16.3813 1.66453C18.3814 0.651679 19.9605 0.71795 20.5323 1.8387C20.8177 2.39812 20.8707 3.84971 20.6494 5.04695C20.5267 5.71069 20.5397 5.79356 20.8353 6.22912C22.915 9.29385 21.4165 14.2616 17.8528 16.1155C17.5801 16.2574 17.3503 16.3452 17.163 16.4167C16.5879 16.6363 16.4133 16.703 16.6247 17.7138C16.7265 18.2 16.8491 19.4088 16.8973 20.4002C16.9844 22.1922 16.9831 22.2047 16.6688 22.5703C16.241 23.0676 15.6244 23.076 15.2066 22.5902C14.9341 22.2734 14.9075 22.1238 14.9075 20.9015C14.9075 19.0952 14.7095 17.8946 14.2417 16.8658C13.6854 15.6415 14.0978 15.185 15.37 14.9114C17.1383 14.531 18.5194 13.4397 19.2892 11.8146C20.0211 10.2698 20.1314 8.13501 18.8082 6.83668C18.4319 6.3895 18.4057 5.98446 18.6744 4.76309C18.7748 4.3066 18.859 3.71768 18.8615 3.45425C18.8653 3.03823 18.8274 2.97541 18.5719 2.97541C18.4102 2.97541 17.7924 3.21062 17.1992 3.49805L16.2524 3.95695C16.1663 3.99866 16.07 4.0147 15.975 4.0038C13.5675 3.72746 11.2799 3.72319 8.86062 4.00488C8.76526 4.01598 8.66853 3.99994 8.58215 3.95802L7.63585 3.49882C7.04259 3.21087 6.42482 2.97541 6.26317 2.97541C5.88941 2.97541 5.88379 3.25135 6.22447 4.89078C6.43258 5.89203 6.57262 6.11513 5.97101 6.91572C5.06925 8.11576 4.844 9.60592 5.32757 11.1716C5.93704 13.1446 7.4295 14.4775 9.52773 14.9222C10.7926 15.1903 11.1232 15.5401 10.6402 16.9905C10.26 18.1319 10.0196 18.4261 9.46707 18.4261C8.72365 18.4261 8.25796 17.7821 8.51424 17.1082C8.62712 16.8112 8.59354 16.7795 7.89711 16.5255C5.77117 15.7504 4.14514 14.0131 3.40172 11.7223C2.82711 9.95184 3.07994 7.64739 4.00175 6.25453C4.31561 5.78028 4.32047 5.74006 4.174 4.83217C4.09113 4.31822 4.04631 3.49103 4.0744 2.9938Z" fill="currentColor"></path>
+                        <path d="M3.33203 15.9454C3.02568 15.4859 2.40481 15.3617 1.94528 15.6681C1.48576 15.9744 1.36158 16.5953 1.66793 17.0548C1.8941 17.3941 2.16467 17.6728 2.39444 17.9025C2.4368 17.9449 2.47796 17.9858 2.51815 18.0257C2.71062 18.2169 2.88056 18.3857 3.05124 18.5861C3.42875 19.0292 3.80536 19.626 4.0194 20.6962C4.11474 21.1729 4.45739 21.4297 4.64725 21.5419C4.85315 21.6635 5.07812 21.7352 5.26325 21.7819C5.64196 21.8774 6.10169 21.927 6.53799 21.9559C7.01695 21.9877 7.53592 21.998 7.99999 22.0008C8.00033 22.5527 8.44791 23.0001 8.99998 23.0001C9.55227 23.0001 9.99998 22.5524 9.99998 22.0001V21.0001C9.99998 20.4478 9.55227 20.0001 8.99998 20.0001C8.90571 20.0001 8.80372 20.0004 8.69569 20.0008C8.10883 20.0026 7.34388 20.0049 6.67018 19.9603C6.34531 19.9388 6.07825 19.9083 5.88241 19.871C5.58083 18.6871 5.09362 17.8994 4.57373 17.2891C4.34391 17.0194 4.10593 16.7834 3.91236 16.5914C3.87612 16.5555 3.84144 16.5211 3.80865 16.4883C3.5853 16.265 3.4392 16.1062 3.33203 15.9454Z" fill="currentColor"></path>
+                    </g>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════
+// TRANSLATIONS
+// ═══════════════════════════════════════════════════
+const T = {
+  en: {
+    appTitle:"Computer Data Reference", badgeText:"Interactive Reference",
+    heroTitle:"How Computers See Data",
+    heroDesc:"A complete visual guide to binary, hexadecimal, ASCII, and how computers store and interpret every byte of information.",
+    themeBtn:"Light", themeBtnDark:"Dark",
+    nav1:"Number Systems",nav2:"Converter",nav3:"ASCII Table",nav4:"Hex ↔ Binary",nav5:"Memory",nav6:"Signed Numbers",nav7:"Float / IEEE 754",nav8:"Storage Units",nav9: "End",
+    s1Title:"Number Systems",s1Sub:"The same value, expressed four ways",
+    binLabel:"Binary — Base 2",binTitle:"Binary",binDesc:"The native language of hardware. Every circuit is either ON (1) or OFF (0).",
+    decLabel:"Decimal — Base 10",decTitle:"Decimal",decDesc:"The number system humans use every day with ten distinct digits.",
+    octLabel:"Octal — Base 8",octTitle:"Octal",octDesc:"Eight symbols. Historically used in early computing and Unix permissions.",
+    hexLabel:"Hex — Base 16",hexTitle:"Hexadecimal",hexDesc:"The programmer's shorthand. Each hex digit = exactly 4 binary bits.",
+    cmpTitle:"Same value, all four systems",cmpColName:"Value",cmpBin:"Binary",cmpDec:"Decimal",cmpOct:"Octal",cmpHex:"Hex",
+    hexCalcTitle:"How to convert Hex → Decimal (manually)",hexCalcCmt:"# Example: ABC (hex)",
+    hexTip1Head:"💡 Key Pattern",hexTip1:"Each hex digit is multiplied by 16 raised to its position (starting from 0 on the right).",
+    s2Title:"Interactive Converter",s2Sub:"Type in any field — see instant results",
+    convHex:"Hex",convDec:"Decimal",convBin:"Binary",convAscii:"ASCII text",
+    convPlaceholder:"Start typing above to see conversions…",
+    s3Title:"ASCII Table",s3Sub:"Characters ↔ Numbers ↔ Hex ↔ Binary",
+    asciiTip1Head:"Quick Memory Trick",asciiTip1:"A–Z starts at 0x41 (65) · a–z starts at 0x61 (97) · 0–9 starts at 0x30 (48) · Difference A↔a = 32 = 0x20",
+    tabUpper:"A–Z",tabLower:"a–z",tabDigits:"0–9",tabSymbols:"Symbols",
+    thChar:"Char",thDec:"Dec",thHex:"Hex",thBin:"Binary",thNote:"Note",
+    rangesTitle:"ASCII Ranges — Programmer Cheat Sheet",
+    rangeDigits:"Digits 0–9",rangeDigitsDesc:"Subtract 0x30 (48) from the ASCII code to get the numeric value.",
+    rangeUpper:"Uppercase A–Z",rangeUpperDesc:"Add 0x20 (32) to get the lowercase equivalent.",
+    rangeLower:"Lowercase a–z",rangeLowerDesc:"Subtract 0x20 (32) to get the uppercase equivalent.",
+    s4Title:"Hex ↔ Binary Mapping",s4Sub:"Every hex digit = exactly 4 binary bits",
+    hexBinTip1Head:"Why Hex is so useful",hexBinTip1:"Instead of writing 1111000010101010, you write F0AA. Same data, 4× shorter.",
+    hexBinExTitle:"Reading a hex dump",
+    hexDumpCmt:"# Real EXE file header (first 4 bytes)",hexDumpCmt2:"# Each byte decoded:",
+    hexDumpNop:"NOP instruction",hexDumpNull:"null byte",
+    mzNote:"The bytes \"4D 5A\" spell \"MZ\" — this is the magic number (signature) of every Windows executable.",
+    s5Title:"Memory & Addresses",s5Sub:"How bytes are laid out in RAM",
+    memDesc:"Every byte in RAM has a unique address (like a house number). Addresses are typically written in hex.",
+    memExample:"Storing the string \"Hello\":",
+    nullTermHead:"Null Terminator",nullTermDesc:"The 0x00 byte at the end tells the CPU \"string ends here.\" This is called a null-terminated string (C-style).",
+    endianTitle:"Endianness — Byte Order",
+    endianDesc:"When a value takes more than 1 byte, the order of those bytes matters. The value 0x12345678:",
+    bigEndian:"Big Endian (most significant byte first — network byte order):",
+    littleEndian:"Little Endian (least significant byte first — Intel/AMD x86):",
+    s6Title:"Signed Numbers (Two's Complement)",s6Sub:"How negative numbers exist in binary",
+    unsignedTitle:"Unsigned 8-bit (0 → 255)",signedTitle:"Signed 8-bit (−128 → 127)",
+    unsignedNote:"All 8 bits = magnitude. Range: 0 to 2⁸−1 = 255",
+    signedNote:"The leftmost (red) bit = sign bit. 1 = negative, 0 = positive.",
+    twosTitle:"Two's Complement: Converting −5 to binary",
+    twosStep1:"Step 1: Write +5 in binary",twosStep2:"Step 2: Flip all bits (one's complement)",twosStep3:"Step 3: Add 1",
+    twosWhyHead:"Why Two's Complement?",twosWhy:"It lets the CPU do subtraction using the same addition circuits. 5 + (−5) = 0 naturally with this encoding.",
+    s7Title:"Floating Point — IEEE 754",s7Sub:"How 3.14 is stored in 32 bits",
+    floatDesc:"A 32-bit float is split into three fields. The value is computed as: (-1)^sign × 2^(exp-127) × 1.mantissa",
+    floatExample:"Example: 3.14 in IEEE 754 (single precision)",
+    ieeeSign:"Sign (1 bit) — 0 = positive",ieeeExp:"Exponent (8 bits) — biased by 127",ieeeMant:"Mantissa (23 bits) — fractional part",
+    floatWarnHead:"⚠️ Floating Point Precision",floatWarn:"0.1 + 0.2 ≠ 0.3 in most languages! This is because 0.1 cannot be represented exactly in binary. Always use integer arithmetic for money.",
+    s8Title:"Storage Units",s8Sub:"From 1 bit to 1 terabyte",
+    unitsNote1Head:"SI vs Binary prefixes",unitsNote1:"1 KB = 1024 bytes (binary, used in RAM/OS). But 1 kB = 1000 bytes (SI, used by hard drive manufacturers). That's why a \"1 TB\" drive shows as ~931 GiB.",
+    s9Title:"Unicode & UTF-8",s9Sub:"Beyond ASCII — all the world's characters",
+    asciiLimitDesc:"128 characters. English only. 1 byte each. Still used everywhere as a subset of Unicode.",
+    unicodeDesc:"Over 140,000 characters covering 150+ scripts, emoji, math symbols. Each has a code point like U+0041 (A) or U+1F600 (😀).",
+    utf8Desc:"Variable-width encoding: A=1 byte, Arabic=2 bytes, CJK=3 bytes, 😀=4 bytes. Backward compatible with ASCII.",
+    utf8Comment:"# UTF-8 byte sizes:",
+    s10Icon: "E",
+    s10Title: "End",
+    s10Sub: "You've reached the end of the reference",
+    endComment: "# Print thanks message"
+  },
+  ar: {
+    appTitle:"مرجع بيانات الحاسب", badgeText:"مرجع تفاعلي",
+    heroTitle:"كيف يرى الحاسب البيانات",
+    heroDesc:"دليل بصري شامل للثنائي والهيكسادسمل والـ ASCII وكيف يخزن الحاسب ويفسر كل بايت من المعلومات.",
+    themeBtn:"فاتح", themeBtnDark:"داكن",
+    nav1:"أنظمة الأعداد",nav2:"المحول",nav3:"جدول ASCII",nav4:"هيكس ↔ ثنائي",nav5:"الذاكرة",nav6:"الأعداد الموقّعة",nav7:"الفاصلة العائمة",nav8:"وحدات التخزين",nav9:"النهايه",
+    s1Title:"أنظمة الأعداد",s1Sub:"نفس القيمة بأربع طرق مختلفة",
+    binLabel:"الثنائي — أساس 2",binTitle:"النظام الثنائي",binDesc:"لغة العتاد الأصلية. كل دائرة إما مفتوحة (1) أو مغلقة (0).",
+    decLabel:"العشري — أساس 10",decTitle:"النظام العشري",decDesc:"النظام الذي يستخدمه البشر يومياً بعشرة أرقام مختلفة.",
+    octLabel:"الثماني — أساس 8",octTitle:"النظام الثماني",octDesc:"ثمانية رموز. استُخدم تاريخياً في الحوسبة المبكرة وصلاحيات Unix.",
+    hexLabel:"الهيكس — أساس 16",hexTitle:"النظام السداسي عشر",hexDesc:"اختصار المبرمجين. كل رقم هيكس = 4 بتات ثنائية بالضبط.",
+    cmpTitle:"نفس القيمة في الأنظمة الأربعة",cmpColName:"القيمة",cmpBin:"ثنائي",cmpDec:"عشري",cmpOct:"ثماني",cmpHex:"هيكس",
+    hexCalcTitle:"كيف تحول هيكس → عشري (يدوياً)",hexCalcCmt:"# مثال: ABC (هيكس)",
+    hexTip1Head:"💡 النمط الأساسي",hexTip1:"كل رقم هيكس يُضرب في قوة 16 حسب موقعه (تبدأ من 0 على اليمين).",
+    s2Title:"المحول التفاعلي",s2Sub:"اكتب في أي خانة — النتائج تظهر فوراً",
+    convHex:"هيكس",convDec:"عشري",convBin:"ثنائي",convAscii:"نص ASCII",
+    convPlaceholder:"ابدأ الكتابة أعلاه لرؤية التحويلات…",
+    s3Title:"جدول ASCII",s3Sub:"الحروف ↔ الأرقام ↔ هيكس ↔ ثنائي",
+    asciiTip1Head:"خدعة حفظ سريعة",asciiTip1:"A–Z يبدأ من 0x41 (65) · a–z يبدأ من 0x61 (97) · 0–9 يبدأ من 0x30 (48) · الفرق بين A وa هو 32 = 0x20",
+    tabUpper:"A–Z",tabLower:"a–z",tabDigits:"0–9",tabSymbols:"رموز",
+    thChar:"الحرف",thDec:"عشري",thHex:"هيكس",thBin:"ثنائي",thNote:"ملاحظة",
+    rangesTitle:"نطاقات ASCII — ورقة غش للمبرمجين",
+    rangeDigits:"الأرقام 0–9",rangeDigitsDesc:"اطرح 0x30 (48) من كود ASCII للحصول على القيمة الرقمية.",
+    rangeUpper:"الأحرف الكبيرة A–Z",rangeUpperDesc:"أضف 0x20 (32) للحصول على الحرف الصغير المقابل.",
+    rangeLower:"الأحرف الصغيرة a–z",rangeLowerDesc:"اطرح 0x20 (32) للحصول على الحرف الكبير المقابل.",
+    s4Title:"ربط هيكس ↔ ثنائي",s4Sub:"كل رقم هيكس = 4 بتات ثنائية بالضبط",
+    hexBinTip1Head:"لماذا الهيكس مفيد جداً؟",hexBinTip1:"بدل كتابة 1111000010101010، تكتب F0AA. نفس البيانات، أقصر 4 مرات.",
+    hexBinExTitle:"قراءة تفريغ الهيكس (Hex Dump)",
+    hexDumpCmt:"# ترويسة ملف EXE حقيقي (أول 4 بايتات)",hexDumpCmt2:"# فك تشفير كل بايت:",
+    hexDumpNop:"تعليمة NOP",hexDumpNull:"بايت فارغ (null)",
+    mzNote:"البايتات \"4D 5A\" تهجي \"MZ\" — هذا التوقيع السحري لكل ملف تنفيذي في Windows.",
+    s5Title:"الذاكرة والعناوين",s5Sub:"كيف تُرتَّب البايتات في الـ RAM",
+    memDesc:"لكل بايت في الذاكرة عنوان فريد (كرقم المنزل). العناوين تُكتب عادةً بالهيكس.",
+    memExample:"تخزين النص \"Hello\":",
+    nullTermHead:"المُنهي الفارغ (Null Terminator)",nullTermDesc:"البايت 0x00 في النهاية يخبر المعالج \"هنا تنتهي السلسلة\". يُسمى هذا سلسلة C-style.",
+    endianTitle:"ترتيب البايتات (Endianness)",
+    endianDesc:"عندما تأخذ القيمة أكثر من بايت، يهم ترتيب تلك البايتات. القيمة 0x12345678:",
+    bigEndian:"Big Endian (الأهم أولاً — ترتيب الشبكة):",
+    littleEndian:"Little Endian (الأقل أهمية أولاً — Intel/AMD x86):",
+    s6Title:"الأعداد الموقّعة (مكمل الاثنين)",s6Sub:"كيف توجد الأعداد السالبة في الثنائي",
+    unsignedTitle:"8 بت بدون إشارة (0 → 255)",signedTitle:"8 بت مع إشارة (−128 → 127)",
+    unsignedNote:"كل 8 بتات = مقدار. المدى: من 0 إلى 2⁸−1 = 255",
+    signedNote:"البت الأيسر (الأحمر) = بت الإشارة. 1 = سالب، 0 = موجب.",
+    twosTitle:"مكمل الاثنين: تحويل −5 إلى ثنائي",
+    twosStep1:"الخطوة 1: اكتب +5 بالثنائي",twosStep2:"الخطوة 2: اعكس كل البتات (مكمل الواحد)",twosStep3:"الخطوة 3: أضف 1",
+    twosWhyHead:"لماذا مكمل الاثنين؟",twosWhy:"يسمح للمعالج بإجراء الطرح باستخدام نفس دوائر الجمع. 5 + (−5) = 0 تلقائياً بهذا الترميز.",
+    s7Title:"الفاصلة العائمة — معيار IEEE 754",s7Sub:"كيف يُخزَّن الرقم 3.14 في 32 بت",
+    floatDesc:"الـ float ذو 32 بت مقسَّم إلى ثلاثة حقول. القيمة = (−1)^إشارة × 2^(أس−127) × 1.مانتيسا",
+    floatExample:"مثال: 3.14 في IEEE 754 (دقة مفردة)",
+    ieeeSign:"الإشارة (1 بت) — 0 = موجب",ieeeExp:"الأس (8 بتات) — منحاز بمقدار 127",ieeeMant:"المانتيسا (23 بت) — الجزء الكسري",
+    floatWarnHead:"⚠️ دقة الفاصلة العائمة",floatWarn:"0.1 + 0.2 ≠ 0.3 في معظم اللغات! لأن 0.1 لا يمكن تمثيله بدقة في الثنائي. استخدم دائماً الحساب الصحيح للأموال.",
+    s8Title:"وحدات التخزين",s8Sub:"من بت واحد إلى تيرابايت",
+    unitsNote1Head:"بادئات SI مقابل الثنائية",unitsNote1:"1 KB = 1024 بايت (ثنائي، يُستخدم في الذاكرة ونظام التشغيل). لكن 1 kB = 1000 بايت (SI، يستخدمه صانعو الأقراص الصلبة). لهذا يظهر قرص \"1 TB\" بسعة ~931 GiB.",
+    s9Title:"Unicode وUTF-8",s9Sub:"ما بعد ASCII — جميع أحرف العالم",
+    asciiLimitDesc:"128 حرفاً. الإنجليزية فقط. بايت واحد لكل حرف. لا يزال يُستخدم في كل مكان كجزء من Unicode.",
+    unicodeDesc:"أكثر من 140,000 حرف يغطي 150+ خطاً، ورموز تعبيرية، ورموز رياضية. لكل منها نقطة رمز مثل U+0041 (A) أو U+1F600 (😀).",
+    utf8Desc:"ترميز متغير العرض: A=1 بايت، عربي=2 بايت، صيني=3 بايت، 😀=4 بايت. متوافق عكسياً مع ASCII.",
+    utf8Comment:"# أحجام بايتات UTF-8:",
+    s10Icon: "ن",
+    s10Title: "النهايه",
+    s10Sub: "لقد وصلت الى نهايه المرجع",
+    endComment: "# طباعه رساله شكر"
+  }
+};
+
+// ═══════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════
+const CMP_ROWS = [10,15,42,64,127,170,200,255];
+
+const ASCII_DATA = {
+  upper: Array.from({length:26},(_,i)=>({c:String.fromCharCode(65+i),dec:65+i,hex:(65+i).toString(16).toUpperCase().padStart(2,'0'),bin:(65+i).toString(2).padStart(8,'0'),note:''})),
+  lower: Array.from({length:26},(_,i)=>({c:String.fromCharCode(97+i),dec:97+i,hex:(97+i).toString(16).toUpperCase().padStart(2,'0'),bin:(97+i).toString(2).padStart(8,'0'),note:''})),
+  digits: Array.from({length:10},(_,i)=>({c:String(i),dec:48+i,hex:(48+i).toString(16).toUpperCase().padStart(2,'0'),bin:(48+i).toString(2).padStart(8,'0'),note:''})),
+  symbols: [32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,58,59,60,61,62,63,64,91,92,93,94,95,96,123,124,125,126].map(d=>({c:d===32?'SP':String.fromCharCode(d),dec:d,hex:d.toString(16).toUpperCase().padStart(2,'0'),bin:d.toString(2).padStart(8,'0'),note:d===32?'Space':''}))
+};
+
+const HEX_BIN = Array.from({length:16},(_,i)=>({hex:i.toString(16).toUpperCase(),dec:i,bin:i.toString(2).padStart(4,'0')}));
+
+const UNITS = [
+  {name:'Bit',val:'0 or 1'},{name:'Nibble',val:'4 Bits'},
+  {name:'Byte',val:'8 Bits'},{name:'KB',val:'1,024 Bytes'},
+  {name:'MB',val:'1,024 KB'},{name:'GB',val:'1,024 MB'},
+  {name:'TB',val:'1,024 GB'},{name:'PB',val:'1,024 TB'},
+];
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let lang = localStorage.getItem('pref_lang') || 'en';
+let theme = localStorage.getItem('pref_theme') || 'dark';
+let activeTab = 'upper';
+
+// ═══════════════════════════════════════════════════
+// RENDER STATIC DATA
+// ═══════════════════════════════════════════════════
+function renderCmpTable() {
+  const tb = document.getElementById('cmpTableBody');
+  tb.innerHTML = CMP_ROWS.map(n=>`
+    <tr>
+      <td style="font-family:var(--mono);font-weight:600;">${n}</td>
+      <td style="color:var(--accent);">${n.toString(2).padStart(8,'0').replace(/(.{4})/g,'$1 ').trim()}</td>
+      <td style="color:var(--accent2);">${n}</td>
+      <td style="color:var(--accent4);">${n.toString(8)}</td>
+      <td style="color:var(--accent3);">${n.toString(16).toUpperCase().padStart(2,'0')}</td>
+    </tr>`).join('');
+}
+
+function renderHexBinGrid() {
+  const g = document.getElementById('hexBinGrid');
+  g.innerHTML = HEX_BIN.map(h=>`
+    <div class="hb-cell">
+      <div class="hb-hex">${h.hex}</div>
+      <div class="hb-dec">${h.dec}</div>
+      <div class="hb-bin">${h.bin}</div>
+    </div>`).join('');
+}
+
+function renderUnits() {
+  const g = document.getElementById('unitsGrid');
+  const colors = ['var(--accent)','var(--accent2)','var(--accent3)','var(--accent4)','var(--accent5)','var(--accent)','var(--accent2)','var(--accent3)'];
+  g.innerHTML = UNITS.map((u,i)=>`
+    <div class="unit-card">
+      <div class="unit-name" style="color:${colors[i]};">${u.name}</div>
+      <div class="unit-val">${u.val}</div>
+    </div>`).join('');
+}
+
+function renderAsciiTable(tab) {
+  const tb = document.getElementById('asciiTableBody');
+  const rows = ASCII_DATA[tab];
+  const notes = {upper:'Uppercase',lower:'Lowercase',digits:'Digit',symbols:''};
+  tb.innerHTML = rows.map(r=>`
+    <tr>
+      <td class="char-cell">${r.c}</td>
+      <td class="dec-cell">${r.dec}</td>
+      <td class="hex-cell">${r.hex}</td>
+      <td class="bin-cell">${r.bin.replace(/(.{4})/g,'$1 ').trim()}</td>
+      <td style="color:var(--text3);font-size:0.75rem;font-family:'Inter';">${r.note||notes[tab]||''}</td>
+    </tr>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// CONVERTER
+// ═══════════════════════════════════════════════════
+let convLock = false;
+function updateConv(source, value) {
+  if (convLock) return;
+  convLock = true;
+  const out = document.getElementById('convOutput');
+  try {
+    let dec = null, hexStr = '', binStr = '', asciiStr = '';
+    if (source === 'hex') {
+      const clean = value.replace(/\s/g,'');
+      if (!clean) { clearConv(out); convLock=false; return; }
+      if (clean.length <= 2) {
+        dec = parseInt(clean, 16);
+        if (isNaN(dec)) { clearConv(out); convLock=false; return; }
+        hexStr = clean.toUpperCase().padStart(2,'0');
+        binStr = dec.toString(2).padStart(8,'0');
+        asciiStr = dec >= 32 && dec < 127 ? String.fromCharCode(dec) : (dec===0?'NUL':'—');
+        document.getElementById('inputDec').value = dec;
+        document.getElementById('inputBin').value = binStr;
+        document.getElementById('inputAscii').value = asciiStr === '—' ? '' : asciiStr;
+      } else {
+        // multi-byte
+        const bytes = clean.match(/.{1,2}/g)||[];
+        hexStr = bytes.map(b=>b.toUpperCase().padStart(2,'0')).join(' ');
+        asciiStr = bytes.map(b=>{const d=parseInt(b,16);return d>=32&&d<127?String.fromCharCode(d):'.'}).join('');
+        binStr = bytes.map(b=>parseInt(b,16).toString(2).padStart(8,'0')).join(' ');
+        document.getElementById('inputDec').value = '';
+        document.getElementById('inputBin').value = binStr;
+        document.getElementById('inputAscii').value = asciiStr;
+        out.innerHTML = buildMultiOut(bytes);
+        convLock = false; return;
+      }
+    } else if (source === 'dec') {
+      dec = parseInt(value);
+      if (isNaN(dec)||dec<0||dec>4294967295) { clearConv(out); convLock=false; return; }
+      hexStr = dec.toString(16).toUpperCase().padStart(2,'0');
+      binStr = dec.toString(2).padStart(8,'0');
+      asciiStr = dec >= 32 && dec < 127 ? String.fromCharCode(dec) : (dec===0?'NUL':'—');
+      document.getElementById('inputHex').value = hexStr;
+      document.getElementById('inputBin').value = binStr;
+      document.getElementById('inputAscii').value = asciiStr === '—' ? '' : asciiStr;
+    } else if (source === 'bin') {
+      const clean = value.replace(/\s/g,'');
+      if (!clean || !/^[01]+$/.test(clean)) { clearConv(out); convLock=false; return; }
+      dec = parseInt(clean, 2);
+      hexStr = dec.toString(16).toUpperCase().padStart(2,'0');
+      binStr = clean;
+      asciiStr = dec >= 32 && dec < 127 ? String.fromCharCode(dec) : '—';
+      document.getElementById('inputHex').value = hexStr;
+      document.getElementById('inputDec').value = dec;
+      document.getElementById('inputAscii').value = asciiStr === '—' ? '' : asciiStr;
+    } else if (source === 'ascii') {
+      if (!value) { clearConv(out); convLock=false; return; }
+      if (value.length === 1) {
+        dec = value.charCodeAt(0);
+        hexStr = dec.toString(16).toUpperCase().padStart(2,'0');
+        binStr = dec.toString(2).padStart(8,'0');
+        asciiStr = value;
+        document.getElementById('inputHex').value = hexStr;
+        document.getElementById('inputDec').value = dec;
+        document.getElementById('inputBin').value = binStr;
+      } else {
+        const bytes = Array.from(value).map(ch=>ch.charCodeAt(0));
+        hexStr = bytes.map(b=>b.toString(16).toUpperCase().padStart(2,'0')).join(' ');
+        binStr = bytes.map(b=>b.toString(2).padStart(8,'0')).join(' ');
+        document.getElementById('inputHex').value = hexStr;
+        document.getElementById('inputDec').value = '';
+        document.getElementById('inputBin').value = binStr;
+        out.innerHTML = buildMultiOut(bytes.map(b=>b.toString(16).toUpperCase().padStart(2,'0')));
+        convLock = false; return;
+      }
+    }
+    out.innerHTML = buildSingleOut(dec, hexStr, binStr, asciiStr);
+  } catch(e) { clearConv(out); }
+  convLock = false;
+}
+
+function buildSingleOut(dec, hex, bin, ascii) {
+  const row = (label, val, color) =>
+    `<div class="conv-out-row" style="margin-bottom:4px;">
+      <span class="conv-tag" style="background:${color}22;color:${color};">${label}</span>
+      <span class="conv-val" style="color:${color};">${val}</span>
+    </div>`;
+  return row('HEX', hex,'var(--accent3)')
+       + row('DEC', dec,'var(--accent2)')
+       + row('BIN', bin.replace(/(.{4})/g,'$1 ').trim(),'var(--accent)')
+       + row('ASCII', ascii,'var(--accent4)');
+}
+
+function buildMultiOut(hexBytes) {
+  return hexBytes.map(b=>{
+    const d=parseInt(b,16);
+    const a=d>=32&&d<127?String.fromCharCode(d):'.';
+    const bin=d.toString(2).padStart(8,'0').replace(/(.{4})/g,'$1 ').trim();
+    return `<div style="display:flex;gap:8px;align-items:center;margin-bottom:3px;flex-wrap:wrap;">
+      <span style="color:var(--accent3);font-weight:700;min-width:28px;">${b}</span>
+      <span style="color:var(--text3);font-size:0.75rem;">→</span>
+      <span style="color:var(--accent2);">dec:${d}</span>
+      <span style="color:var(--accent);">${bin}</span>
+      <span style="color:var(--accent4);">'${a}'</span>
+    </div>`;
+  }).join('');
+}
+
+function clearConv(out) {
+  out.innerHTML = `<span style="color:var(--text3);">${T[lang].convPlaceholder}</span>`;
+}
+
+// ═══════════════════════════════════════════════════
+// LANGUAGE
+// ═══════════════════════════════════════════════════
+function applyLang() {
+  const isAr = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  document.getElementById('langLabel').textContent = isAr ? 'EN' : 'AR';
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (T[lang][key] !== undefined) el.textContent = T[lang][key];
+  });
+  // theme button text
+  const isDark = theme === 'dark';
+  const themeKey = isDark ? 'themeBtn' : 'themeBtnDark';
+  document.querySelector('[data-t="themeBtn"]').textContent = T[lang][themeKey]||T[lang]['themeBtn'];
+  // Update placeholder
+  const out = document.getElementById('convOutput');
+  if (out.querySelector('[data-t="convPlaceholder"]')) {
+    out.querySelector('[data-t="convPlaceholder"]').textContent = T[lang]['convPlaceholder'];
+  }
+  localStorage.setItem('pref_lang', lang);
+}
+
+// ═══════════════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════════════
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', theme);
+  const isDark = theme === 'dark';
+  const icon = document.getElementById('themeIcon');
+  if (isDark) {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+  } else {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+  localStorage.setItem('pref_theme', theme);
+  applyLang();
+}
+
+// ═══════════════════════════════════════════════════
+// SCROLL ANIMATION
+// ═══════════════════════════════════════════════════
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.05 });
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderCmpTable();
+  renderHexBinGrid();
+  renderUnits();
+  renderAsciiTable('upper');
+  applyTheme();
+  applyLang();
+
+  // Observe fade-in
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ASCII tabs
+  document.querySelectorAll('.ascii-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ascii-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeTab = btn.dataset.tab;
+      renderAsciiTable(activeTab);
+    });
+  });
+
+  // Converter inputs
+  document.getElementById('inputHex').addEventListener('input', e => updateConv('hex', e.target.value));
+  document.getElementById('inputDec').addEventListener('input', e => updateConv('dec', e.target.value));
+  document.getElementById('inputBin').addEventListener('input', e => updateConv('bin', e.target.value));
+  document.getElementById('inputAscii').addEventListener('input', e => updateConv('ascii', e.target.value));
+
+  // Lang toggle
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'en' ? 'ar' : 'en';
+    applyLang();
+  });
+
+  // Theme toggle
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+  });
+});
+</script>
+</body>
+</html>
